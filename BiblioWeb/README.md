@@ -346,9 +346,18 @@ autenticación, autorización, HTTPS y otras medidas de seguridad.
 - Año: 2026.
 
 ## 14. Integrantes
+El desarrollo de BiblioWeb se organizó mediante la
+distribución de responsabilidades entre los integrantes
+del grupo, considerando las diferentes etapas del proyecto.
 
-Los integrantes y sus aportes se detallarán de acuerdo con
-la distribución real de las actividades del equipo.
+| Integrante | Responsabilidad asignada |
+|---|---|
+| Ruiz Pastas Celeste Maribel | Desarrollo e integración de los microservicios, implementación del frontend y publicación del proyecto en GitHub. |
+| Laje Coello Vanessa Paola | Investigación, planificación y definición de los requerimientos del sistema. |
+| Montaño Angulo John Diego | Diseño de las bases de datos y elaboración de los scripts SQL. |
+| Vinces Chavez Angel Paul | Funcionalidades de registro y consulta de usuarios y libros, y validación de datos. |
+| Bailon Loor Miguel Ángel | Lógica de préstamos, comunicación entre microservicios y control de disponibilidad de libros. |
+| Cuenca Vergara Kenneth Dustin | Pruebas funcionales con Postman, verificación de resultados y documentación técnica. |
 
 ## 15. Conclusión
 
