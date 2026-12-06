@@ -1,0 +1,588 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BiblioWeb | Sistema de Gestión Bibliotecaria</title>
+
+    <!-- Hoja de estilos del sistema -->
+    <link rel="stylesheet" href="estilos.css">
+
+    <!-- Librería de iconos -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Menú lateral de navegación -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-book-open-reader"></i>
+            <div>
+                <h2>BiblioWeb</h2>
+                <span>Gestión bibliotecaria</span>
+            </div>
+        </div>
+
+        <p class="menu-titulo">MENÚ PRINCIPAL</p>
+
+        <nav class="menu">
+
+            <button class="menu-item activo" data-seccion="inicio">
+                <i class="fa-solid fa-chart-pie"></i>
+                Inicio
+            </button>
+
+            <button class="menu-item" data-seccion="usuarios">
+                <i class="fa-solid fa-users"></i>
+                Usuarios
+            </button>
+
+            <button class="menu-item" data-seccion="libros">
+                <i class="fa-solid fa-book"></i>
+                Libros
+            </button>
+
+            <button class="menu-item" data-seccion="prestamos">
+                <i class="fa-solid fa-hand-holding-hand"></i>
+                Préstamos
+            </button>
+
+            <button class="menu-item" data-seccion="historial">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                Historial
+            </button>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <i class="fa-solid fa-network-wired"></i>
+            <p>Arquitectura de microservicios</p>
+            <small>Unidad 3 · Actividad 6</small>
+        </div>
+
+    </aside>
+
+    <!-- Contenido principal de la aplicación -->
+    <main class="contenido-principal">
+
+        <!-- Encabezado superior -->
+        <header class="encabezado">
+
+            <div class="encabezado-izquierdo">
+
+                <button id="btn-menu" class="btn-menu"
+                    aria-label="Abrir menú">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <h1 id="titulo-pagina">Panel principal</h1>
+                    <p>Sistema de gestión bibliotecaria</p>
+                </div>
+
+            </div>
+
+            <div class="perfil">
+                <i class="fa-solid fa-circle-user"></i>
+                <div>
+                    <strong>Administración</strong>
+                    <small>BiblioWeb</small>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- Contenedor de notificaciones -->
+        <div id="notificacion" role="status" aria-live="polite"></div>
+
+        <!-- SECCIÓN 1: PANEL PRINCIPAL -->
+        <section id="inicio" class="seccion activa">
+
+            <div class="bienvenida">
+                <div>
+                    <h2>Bienvenido a BiblioWeb</h2>
+                    <p>
+                        Administra usuarios, libros y préstamos
+                        desde una sola plataforma.
+                    </p>
+                </div>
+
+                <i class="fa-solid fa-book-open-reader"></i>
+            </div>
+
+            <!-- Indicadores obtenidos desde las APIs -->
+            <div class="estadisticas">
+
+                <article class="tarjeta-estadistica">
+                    <div class="icono-estadistica azul">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <p>Usuarios registrados</p>
+                    <h2 id="total-usuarios">—</h2>
+                </article>
+
+                <article class="tarjeta-estadistica">
+                    <div class="icono-estadistica turquesa">
+                        <i class="fa-solid fa-book"></i>
+                    </div>
+                    <p>Libros registrados</p>
+                    <h2 id="total-libros">—</h2>
+                </article>
+
+                <article class="tarjeta-estadistica">
+                    <div class="icono-estadistica verde">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <p>Libros disponibles</p>
+                    <h2 id="total-disponibles">—</h2>
+                </article>
+
+                <article class="tarjeta-estadistica">
+                    <div class="icono-estadistica naranja">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                    </div>
+                    <p>Préstamos activos</p>
+                    <h2 id="total-prestamos">—</h2>
+                </article>
+
+            </div>
+
+            <!-- Accesos rápidos -->
+            <div class="tarjeta">
+                <h3>Acciones rápidas</h3>
+
+                <div class="acciones-rapidas">
+
+                    <button class="btn btn-primario"
+                        data-ir="usuarios">
+                        <i class="fa-solid fa-user-plus"></i>
+                        Registrar usuario
+                    </button>
+
+                    <button class="btn btn-secundario"
+                        data-ir="libros">
+                        <i class="fa-solid fa-book-medical"></i>
+                        Registrar libro
+                    </button>
+
+                    <button class="btn btn-oscuro"
+                        data-ir="prestamos">
+                        <i class="fa-solid fa-plus"></i>
+                        Nuevo préstamo
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- Estado de conexión de las APIs REST -->
+            <div class="tarjeta">
+                <h3>Estado de los microservicios</h3>
+
+                <div class="servicios">
+
+                    <div class="servicio">
+                        <i class="fa-solid fa-users"></i>
+                        <h4>Usuarios</h4>
+                        <p>Puerto 3001</p>
+                        <span id="estado-usuarios" class="estado">
+                            Verificando...
+                        </span>
+                    </div>
+
+                    <div class="servicio">
+                        <i class="fa-solid fa-book"></i>
+                        <h4>Libros</h4>
+                        <p>Puerto 3002</p>
+                        <span id="estado-libros" class="estado">
+                            Verificando...
+                        </span>
+                    </div>
+
+                    <div class="servicio">
+                        <i class="fa-solid fa-server"></i>
+                        <h4>Préstamos</h4>
+                        <p>Puerto 3003</p>
+                        <span id="estado-prestamos" class="estado">
+                            Verificando...
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Últimos préstamos realizados -->
+            <div class="tarjeta">
+                <h3>Préstamos recientes</h3>
+
+                <div class="tabla-contenedor">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Usuario</th>
+                                <th>Libro</th>
+                                <th>Devolución</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tabla-recientes"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- SECCIÓN 2: GESTIÓN DE USUARIOS -->
+        <section id="usuarios" class="seccion">
+
+            <div class="tarjeta">
+
+                <h3>
+                    <i class="fa-solid fa-user-plus"></i>
+                    Registrar nuevo usuario
+                </h3>
+
+                <form id="form-usuarios">
+
+                    <div class="form-grid">
+
+                        <div class="campo">
+                            <label for="nombre">Nombres</label>
+                            <input type="text" id="nombre"
+                                name="nombre"
+                                placeholder="Ingrese los nombres"
+                                maxlength="100" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="apellido">Apellidos</label>
+                            <input type="text" id="apellido"
+                                name="apellido"
+                                placeholder="Ingrese los apellidos"
+                                maxlength="100" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="cedula">Cédula</label>
+                            <input type="text" id="cedula"
+                                name="cedula"
+                                inputmode="numeric"
+                                placeholder="10 dígitos"
+                                pattern="[0-9]{10}"
+                                maxlength="10" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="correo">Correo electrónico</label>
+                            <input type="email" id="correo"
+                                name="correo"
+                                placeholder="correo@ejemplo.com"
+                                maxlength="150" required>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="btn btn-primario">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        Guardar usuario
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- Listado de usuarios registrados -->
+            <div class="tarjeta">
+
+                <div class="tarjeta-encabezado">
+                    <h3>Usuarios registrados</h3>
+
+                    <input type="search" id="buscar-usuario"
+                        class="buscador"
+                        aria-label="Buscar usuario"
+                        placeholder="Buscar usuario...">
+                </div>
+
+                <div class="tabla-contenedor">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombres</th>
+                                <th>Apellidos</th>
+                                <th>Cédula</th>
+                                <th>Correo</th>
+                                <th>Fecha de registro</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tabla-usuarios"></tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SECCIÓN 3: GESTIÓN DE LIBROS -->
+        <section id="libros" class="seccion">
+
+            <div class="tarjeta">
+
+                <h3>
+                    <i class="fa-solid fa-book-medical"></i>
+                    Registrar nuevo libro
+                </h3>
+
+                <form id="form-libros">
+
+                    <div class="form-grid">
+
+                        <div class="campo">
+                            <label for="titulo">Título del libro</label>
+                            <input type="text" id="titulo"
+                                name="titulo"
+                                maxlength="200"
+                                placeholder="Ingrese el título"
+                                required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="autor">Autor</label>
+                            <input type="text" id="autor"
+                                name="autor"
+                                maxlength="150"
+                                placeholder="Nombre del autor"
+                                required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="categoria">Categoría</label>
+
+                            <select id="categoria"
+                                name="categoria" required>
+
+                                <option value="">Seleccione</option>
+                                <option>Literatura</option>
+                                <option>Tecnología</option>
+                                <option>Ciencia</option>
+                                <option>Historia</option>
+                                <option>Educación</option>
+                                <option>Matemáticas</option>
+                                <option>Medicina</option>
+                                <option>Filosofía</option>
+                                <option>Otros</option>
+
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="isbn">ISBN</label>
+                            <input type="text" id="isbn"
+                                name="isbn"
+                                maxlength="20"
+                                placeholder="Código ISBN"
+                                required>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="btn btn-primario">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        Guardar libro
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- Catálogo de libros -->
+            <div class="tarjeta">
+
+                <div class="tarjeta-encabezado">
+                    <h3>Catálogo de libros</h3>
+
+                    <input type="search" id="buscar-libro"
+                        class="buscador"
+                        aria-label="Buscar libro"
+                        placeholder="Buscar libro...">
+                </div>
+
+                <div class="filtros">
+                    <label for="filtro-libros">Disponibilidad:</label>
+
+                    <select id="filtro-libros">
+                        <option value="todos">Todos los libros</option>
+                        <option value="disponibles">Disponibles</option>
+                        <option value="ocupados">No disponibles</option>
+                    </select>
+                </div>
+
+                <div class="tabla-contenedor">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Título</th>
+                                <th>Autor</th>
+                                <th>Categoría</th>
+                                <th>ISBN</th>
+                                <th>Disponibilidad</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tabla-libros"></tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SECCIÓN 4: REGISTRO DE PRÉSTAMOS -->
+        <section id="prestamos" class="seccion">
+
+            <div class="tarjeta">
+
+                <h3>
+                    <i class="fa-solid fa-clipboard-list"></i>
+                    Registrar nuevo préstamo
+                </h3>
+
+                <p class="descripcion">
+                    Seleccione un usuario registrado y un libro
+                    disponible para realizar el préstamo.
+                </p>
+
+                <form id="form-prestamos">
+
+                    <div class="form-grid">
+
+                        <div class="campo">
+                            <label for="usuario-prestamo">
+                                Usuario
+                            </label>
+
+                            <select id="usuario-prestamo"
+                                name="usuario_id" required>
+
+                                <option value="">
+                                    Seleccione un usuario
+                                </option>
+
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="libro-prestamo">
+                                Libro disponible
+                            </label>
+
+                            <select id="libro-prestamo"
+                                name="libro_id" required>
+
+                                <option value="">
+                                    Seleccione un libro
+                                </option>
+
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="fecha-devolucion">
+                                Fecha de devolución
+                            </label>
+
+                            <input type="date"
+                                id="fecha-devolucion"
+                                name="fecha_devolucion"
+                                required>
+                        </div>
+
+                    </div>
+
+                    <div class="aviso">
+                        <i class="fa-solid fa-circle-info"></i>
+                        El sistema verificará automáticamente
+                        la existencia del usuario y la
+                        disponibilidad del libro.
+                    </div>
+
+                    <button type="submit" class="btn btn-primario">
+                        <i class="fa-solid fa-check"></i>
+                        Registrar préstamo
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <!-- SECCIÓN 5: HISTORIAL DE PRÉSTAMOS -->
+        <section id="historial" class="seccion">
+
+            <div class="tarjeta">
+
+                <div class="tarjeta-encabezado">
+
+                    <h3>
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                        Historial de préstamos
+                    </h3>
+
+                    <input type="search"
+                        id="buscar-prestamo"
+                        class="buscador"
+                        aria-label="Buscar préstamo"
+                        placeholder="Buscar préstamo...">
+
+                </div>
+
+                <div class="tabla-contenedor">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Usuario</th>
+                                <th>Libro</th>
+                                <th>Fecha de préstamo</th>
+                                <th>Fecha de devolución</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tabla-prestamos"></tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Pie de página -->
+        <footer class="footer">
+            <p>
+                BiblioWeb © 2026 |
+                Desarrollo de Aplicaciones Web
+            </p>
+
+            <small>
+                Sistema basado en arquitectura de microservicios
+            </small>
+        </footer>
+
+    </main>
+
+    <!-- Archivo encargado de consumir las APIs REST -->
+    <script src="app.js" defer></script>
+
+</body>
+
+</html>
